@@ -1,0 +1,209 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{mathabx}
+\usepackage{dcolumn}
+\usepackage{geometry}
+\usepackage{breqn}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{mathrsfs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[spanish,es-lcroman]{babel}
+\decimalpoint
+\usepackage{enumerate}
+\usepackage{nicefrac} 
+\usepackage[most]{tcolorbox}
+\usepackage{tcolorbox} % For solution boxes
+%\decimalpoint
+\setlength\parindent{0pt}
+\usepackage{enumitem}
+\newcommand*{\QED}{\hfill\ensuremath{\blacksquare}}
+\usepackage{authblk}
+\selectlanguage{spanish}
+\geometry{letterpaper, margin=1in}
+\pagestyle{headings}
+\usepackage{amsthm} 
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{corollary}{Corolario}[theorem]
+\newtheorem{lemma}[theorem]{Lema}
+\theoremstyle{remark}
+\newtheorem*{remark}{Considere}
+\DeclareUnicodeCharacter{2212}{-}
+\usepackage{epigraph}
+\usepackage{titlesec}
+
+% Cambiar numeración de subsecciones a letras minúsculas
+\renewcommand{\thesubsection}{\alph{subsection})}
+
+\usepackage[natbibapa]{apacite}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\tcbset{colback=blue!10, 
+    %colframe=green!45!black!20, 
+    colframe=blue!70!black!70, 
+    title=Soluci\'on,
+    fonttitle=\bfseries,  
+    coltitle=white,
+    standard jigsaw, opacityback=50, arc=0mm, breakable} 
+
+\newcommand{\ubar}[1]{\text{\b{$#1$}}}
+ 
+\theoremstyle{definition}
+\newtheorem{definition}{Definici\'on}[section]
+
+\title{\textbf{Derivados Financieros} \\ \textbf{Taller 2} }
+
+\author{Nicolas Lozano Huertas\thanks{\href{mailto:n.lozanoh@uniandes.edu.co?subject= Taller 1 Derivados Financieros}{Universidad de los Andes}} \and Samuel Gut\'ierrez Jaramillo}
+\date{2026-10}
+
+\begin{document}
+    \maketitle
+    \vspace{-1 cm}
+    \section{Valoraci\'on de opciones y administraci\'on del riesgo}
+
+    \subsection{Calcular sigma:}
+
+    Para calcular el sigma, se tom\'o la serie histórica del COLCAP en los \'Ultimos dos años (desde el 27 de marzo del 2024 hasta el 27 de marzo del 2026), se calcularon los retornos logar\'itmicos diarios de la serie, a estos se les sac\'o la desviación estándar y se anualiz\'o para llegar al sigma:
+
+    \begin{figure}[htbp]
+    \centering
+    % Columna izquierda: Imagen
+    \begin{minipage}[c]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/colcap.jpg}
+
+    \end{minipage}
+    \hfill
+    % Columna derecha: Tabla
+    \begin{minipage}[c]{0.45\textwidth}
+        \centering
+       
+        \begin{tabular}{c|c}
+         \hline
+             & Valor \\ \hline
+            SD serie & 329,64 \\ 
+            SD retornos logar\'itmicos & 0,010 \\ \hline
+            \textbf{Sigma} & \textbf{0,166} \\ \hline
+        
+        \end{tabular}
+    \end{minipage}
+    \caption{}
+\end{figure}
+
+\subsection{Valoraci\'on con formula BSM}
+
+Se aplica la formula de Black Scholes Merton para valorar la opci\'on en diferentes precios iniciales S(0):
+
+\[
+C = S(0)N(d_+) - 2400e^{-0,1025}N(d_-)
+\]
+El resultado se observa en la siguiente gráfica:
+
+ \begin{figure}[H]
+    \centering
+  \includegraphics[width=\textwidth]{imagenes/S(0).png}
+\end{figure}
+   
+\subsection{Simulación de Monte Carlo}
+
+\begin{itemize}
+    \item \textbf{a-c.}
+    Desarrollado en el c\'odigo:
+
+    \item \textbf{d.} Resultados simulaci\'on:
+    
+ A continuaci\'on, una tabla con los resultados de valoraci\'on de la opción para las 10 simulaciones diferentes. En la \'ultima columna y en las \'ultimas dos filas de la tabla se podr\'a observar la media y la desviaci\'on est\'andar del error:
+
+ \begin{table}[htbp]
+\centering
+\caption{Resultados de simulaci\'on Monte Carlo vs BSM. M=2000 simulaciones}
+\label{tab:mc_bsm}
+\begin{tabular}{c|cc|c}
+\hline
+\textbf{N\'umero de simulación} & \textbf{Precio de simulaci\'on} & \textbf{Precio BSM} & \textbf{Error} \\ \hline
+1  & 229,7 & 224,12 & 5,6  \\ 
+2  & 236,9 & 224,12 & 12,8 \\ 
+3  & 228,7 & 224,12 & 4,6  \\ 
+4  & 217,2 & 224,12 & -7,0 \\ 
+5  & 228,0 & 224,12 & 3,9  \\ 
+6  & 222,7 & 224,12 & -1,5 \\ 
+7  & 231,7 & 224,12 & 7,5\\ 
+8  & 228,9 & 224,12 & 4,7  \\ 
+9  & 229,0 & 224,12 & 4,9  \\ 
+10 & 230,7 & 224,12 & 6,5  \\ \hline
+\textbf{Media} & 228,3 & 224,12 & \textbf{4,2} \\ 
+\textbf{Desviación estándar} & 5,3 & 0,0 & \textbf{5,3} \\ \hline
+\end{tabular}
+\end{table}
+
+Con 10 repeticiones de una simulaci\'on de 2000 caminos para el precio de la opción, la valoración de la simulación de montecarlo se ubic\'o en promedio 4,2 pesos por encima de la valoración mediante Black Scholes Merton. Esto es una valoraci\'on bastante similar, puesto que 4,2 pesos representan apenas el 1,9\% del precio obtenido por BSM. La desviaci\'on est\'andar del error se ubic\'o en 5,3.
+
+\item \textbf{e.} Relaci\'on entre M y desviaci\'on est\'andar.
+
+Se repite el proceso de las 10 simulaciones pero con diferente cantidad de caminos simulados. A continuaci\'on, una gr\'afica con las desviaciones est\'andar del error para diferentes cantidades de caminos simulados.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{imagenes/STD.png}
+    \label{fig:placeholder}
+\end{figure}
+
+Se observa una clara relaci\'on negativa entre la cantidad de caminos simulados y la volatilidad del error de las 10 simulaciones frente a la valoraci\'on por BSM. Por este motivo, entre m\'as caminos se simulen ser\'a m\'as certero el resultado.    
+\end{itemize}
+
+
+\subsection{Valoraci\'on de opciones que dependen del camino}
+
+A continuaci\'on los resultados de la valoraci\'on de las opciones requeridas. Para realizar la simulaci\'on de montecarlo, se utilizaron 2000 (M) simulaciones del precio para valorar las opciones, en el caso de la asi\'atica obteniendo la media de cada camino y en el caso del D\&I asignando un valor de cero a los caminos que nunca cierran por debajo de la barrera. Este proceso nos deja con 2000 precios de la opción para cada caso, en donde se muestran a continuaci\'on la media (valor de la opción).
+
+\begin{table}[H]
+\centering
+\caption{Resultados simulaci\'on de montecarlo. M = 2000}
+\label{tab:tabla_3x3}
+\begin{tabular}{c|cc}
+\hline
+ & Asi\'atica & Down and In \\ \hline
+Media de las simulaciones (valor opci\'on) & 99,09 &150,06  \\ 
+ \hline
+\end{tabular}
+\end{table}
+
+Como se observa en la tabla anterior, la opci\'on \emph{down and in} tiene un precio pr\'acticamente igual al de la opción call ``plain vanilla'', pues al modelarse a partir de movimiento browniano y tener un precio inicial cercano a la barrera, es l\'ogico que la gran mayor\'ia de caminos eventualmente toquen la barrera y se activen.  Por su parte, la opci\'on asi\'atica es mucho menos valiosa, esto ocurre debido a que la brecha entre el precio inicial y el strike hace que solo tengan valor aquellos caminos en donde el movimiento browniano incremente r\'apidamente el precio del colcap y lo mantenga por encima de 2400 durante la mayor\'ia del periodo para que este obtenga un promedio superior al strike. La obtenci\'on de este promedio superior es mucho m\'as escasa que simplemente un precio final superior al strike, lo que quiere decir que es menos probable que la opci\'on asi\'atica tenga un pago positivo al final del ejercicio, lo que se refleja en su menor precio.
+
+\subsection{Portafolio rebalanceado fondo \emph{LUXOR}}
+   \begin{itemize}
+        \item \textbf{e.} Distribuci\'on del PyG de los traders. 
+
+        \begin{figure}[h!]
+            \centering
+            \includegraphics[width=0.5\linewidth]{imagenes/histograma_vf.png}
+            \caption{Distribuci\'on PyG}
+            \label{fig:hist_cobertura}
+        \end{figure}
+
+        El delta de un portafolio representa la sensibilidad del valor de una opci\'on respecto al precio del subyacente. Tener un portafolio cubierto a delta, implica un rebalanceo en cada periodo ante los cambios en el precio del subyacente (en este caso el \'indice COLCAP). Si bien esto l\'imita las ganancias que puede obtener la parte corta mediante la opci\'on, tambi\'en l\'imita en gran medida las perdidas, lo que reduce significamente el riesgo de la opci\'on para la parte corta. 
+
+        La gr\'afica \ref{fig:hist_cobertura} muestra la efectividad de tener un portafolio neutral a delta. En la gr\'afica las barras azules representan el PyG de una firma que vende una opci\'on call y cubre su portafolio ante el delta de esta opci\'on, mientras que las barras naranjas representan la distribuci\'on del PyG para una firma que vende la opci\'on sin cubirir su delta.
+
+        Como se puede ver, los valores del PyG de la firma que cubre su delta est\'an concentrados muy cerca de 0, siendo este valor la media y la moda de la distribución. Adem\'as es importante resaltar que pr\'acticamente no hay valores at\'ipicos y que si bien en algunos casos hay perdidas y ganancias est\'an son muy pequeñas (lo que deriva en una desviaci\'on est\'andar/varianza pequeña), especialmente al comparar con la distribuci\'on de la firma que no es neutral a delta.
+
+        Por otro lado, las barras naranjas muestran la distibuci\'on de la firma que no cubre su delta. De entrada es f\'acil ver que es una distribuci\'on con una desviaci\'on estándar mucho mayor. A pesar de que su moda es positiva, tiene muchos m\'as outliers y mayores probabilidades de perdida frente al portafolio cubierto en delta.
+
+        A su vez esto muestra lo que predice el modelo de Black - Scholes - Merton; a partir de la prima recibida, quien vende la opci\'on puede replicar su pago a trav\'es del subyacente y otros activos financieros. Esta apreciaci\'on importante ya que en este principio de no arbitraje se basa la teor\'ia de valoraci\'on de derivados.
+        
+   \end{itemize}
+\end{document}
+
