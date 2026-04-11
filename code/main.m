@@ -6,7 +6,7 @@ for iter = 1:10
 rng(24+iter)
 %colcap = readtable("COLCAP.xlsx");
 r = 0.1025;
-sigma = 0.166001633176751;
+sigma = 0.16534158430757182;
 strike = 2400;
 M=2000;
 T = NaN(1,53);

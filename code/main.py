@@ -23,13 +23,8 @@ colcap = colcap.dropna()
 ##### DECLARACIÓN VARIABLES #####
 
 s_0 = 2300
-
 r = 0.1025
-
 T = 1
-
-s_0     = 2300
-
 k     = 2400
 T      = 1.0
 j     = 52
@@ -48,6 +43,8 @@ colcap["log_return"] = np.log(colcap["Close"] / colcap["Close"].shift(1))
 sigma = colcap["log_return"].std()
 
 sigma = sigma * ((250)**(0.5))
+
+print(f"VOLATILIDAD: {sigma}")
 
 ##### PUNTO B: VALORACION CALL EUROPEA #####
 
@@ -87,6 +84,7 @@ def simulate_paths(M, j, dt, s_0, r, sigma, seed):
 
 Ms = [2000, 1000, 500, 250]
 std_errors = {}
+
 for m_idx, M in enumerate(Ms):
     errs = np.empty(10)
     for it in range(10):
